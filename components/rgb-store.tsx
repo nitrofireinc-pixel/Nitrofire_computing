@@ -17,6 +17,7 @@ type Item = {
   name: string;
   description: string;
   included_with_pro: boolean;
+  image?: string;
   price: { amount: string; label: string };
 };
 type Session = { id: string; token: string; appId: string; locationId: string; env: SquareEnv; amount: number };
@@ -34,16 +35,31 @@ const art: Record<string, { bg: string; Icon: typeof Snowflake }> = {
 
 function ThemeCard({ t }: { t: Item }) {
   const a = art[t.id] ?? art.nebula;
+  // Real preview when the catalog has one (same-origin path so it loads on previews too); CSS art otherwise.
+  const img = t.image ? new URL(t.image, "https://x").pathname : "";
   return (
     <article id={`theme-${t.id}`} className="flex scroll-mt-24 flex-col rounded-xl border border-border bg-card/80 p-4">
-      <div
-        className="relative flex aspect-[16/9] w-full items-center justify-center overflow-hidden rounded-lg"
-        style={{ background: a.bg }}
-        role="img"
-        aria-label={`${t.name} Theme artwork`}
-      >
-        <a.Icon className="size-12 text-white/80" aria-hidden />
-      </div>
+      {img ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          src={img}
+          alt={`${t.name} Theme preview`}
+          width={960}
+          height={540}
+          loading="lazy"
+          decoding="async"
+          className="aspect-[16/9] w-full rounded-lg bg-[#0a0a0d] object-cover"
+        />
+      ) : (
+        <div
+          className="relative flex aspect-[16/9] w-full items-center justify-center overflow-hidden rounded-lg"
+          style={{ background: a.bg }}
+          role="img"
+          aria-label={`${t.name} Theme artwork`}
+        >
+          <a.Icon className="size-12 text-white/80" aria-hidden />
+        </div>
+      )}
       <div className="mt-4 flex items-baseline justify-between gap-3">
         <h3 className="text-xl font-semibold">{t.name}</h3>
         <span className="font-mono text-xs font-semibold tracking-wider text-primary uppercase">Included with Pro</span>
