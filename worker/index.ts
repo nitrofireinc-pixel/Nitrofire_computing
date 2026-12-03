@@ -40,6 +40,11 @@ const worker = {
       const target = new URL(url.pathname + url.search, "https://license.internal");
       return env.LICENSE.fetch(new Request(target, request));
     }
+    // Old /effects page lives in the Store now. Keep bookmarks and search results working.
+    // Do not redirect /effects/* (preview GIFs, .rfxpro files) or /api/effects*.
+    if (url.pathname === "/effects" || url.pathname === "/effects/") {
+      return Response.redirect(new URL("/store#effects", url), 301);
+    }
     if (url.pathname.startsWith("/api/")) return json({ error: "not found" }, 404);
     return env.ASSETS.fetch(request);
   },

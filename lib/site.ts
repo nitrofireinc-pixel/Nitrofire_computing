@@ -58,7 +58,6 @@ export const nav = [
   { href: "/rgbmatrixfx", label: "RGBMatrixFX" },
   { href: "/onionfruitux", label: "OnionFruiTux" },
   { href: "/store", label: "Store" },
-  { href: "/effects", label: "Effects" },
   { href: "/pricing", label: "Pricing" },
   { href: "/support", label: "Support" },
 ] as const;

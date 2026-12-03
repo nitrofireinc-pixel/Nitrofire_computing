@@ -1,6 +1,6 @@
 "use client";
 
-// Effects page catalog + per-effect checkout. The catalog comes from the license Worker
+// Effects catalog + per-effect checkout, shown in the Store. The catalog comes from the license Worker
 // (/api/effects, proxied by worker/index.ts) and is edited on the admin page.
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Download, LoaderCircle, Tag, X } from "lucide-react";
@@ -45,7 +45,7 @@ function Card({ e, onBuy }: { e: Effect; onBuy: (e: Effect) => void }) {
         <div className="aspect-[480/137] w-full rounded-lg bg-[#0a0a0d]" />
       )}
       <div className="mt-4 flex items-baseline justify-between gap-3">
-        <h2 className="text-xl font-semibold">{e.name}</h2>
+        <h3 className="text-xl font-semibold">{e.name}</h3>
         {e.free ? (
           <p className="flex items-baseline gap-2">
             <s className="text-sm text-muted-foreground">{usd(e.price)}</s>
