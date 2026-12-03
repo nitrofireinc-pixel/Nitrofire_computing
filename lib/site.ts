@@ -57,6 +57,7 @@ export const nav = [
   { href: "/software", label: "Software" },
   { href: "/rgbmatrixfx", label: "RGBMatrixFX" },
   { href: "/onionfruitux", label: "OnionFruiTux" },
+  { href: "/store", label: "Store" },
   { href: "/effects", label: "Effects" },
   { href: "/pricing", label: "Pricing" },
   { href: "/support", label: "Support" },

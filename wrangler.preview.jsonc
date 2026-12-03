@@ -1,0 +1,20 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  // WARNING: `npx wrangler deploy` replaces the live Worker `nitrofire-computing`.
+  // Custom domains are replaced as a set. Keep both hostnames listed.
+  // license.nitrofirecomputing.com belongs to Worker `rgbmatrixfx-license`.
+  "name": "nitrofire-computing",
+  "main": "./worker/index.ts",
+  "compatibility_date": "2026-10-13",
+  "workers_dev": true,
+  "preview_urls": true,
+    "assets": {
+    "directory": "./out",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/software", "/software/", "/rgbmatrixfx", "/rgbmatrixfx/", "/api/*"]
+  },
+  // Buy Pro popup: /api/checkout* is forwarded to the license Worker (worker/index.ts).
+  "services": [{ "binding": "LICENSE", "service": "rgbmatrixfx-license-staging" }]
+}
